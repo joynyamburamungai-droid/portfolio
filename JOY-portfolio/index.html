@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joy Mungai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Caveat:wght@600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#faf4e8;
+    --ink:#2c2620;
+    --ink-soft:#6b6156;
+    --moss:#3f6659;
+    --mustard:#e0a94a;
+    --card:#ffffff;
+    --line:#e5dcc9;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Nunito',sans-serif;
+    line-height:1.65;
+  }
+
+  ::selection{background:var(--mustard);color:var(--ink);}
+
+  h1,h2,h3{font-family:'Fraunces',serif;margin:0;}
+
+  .script{
+    font-family:'Caveat',cursive;
+    color:var(--moss);
+  }
+
+  a{color:var(--moss);}
+
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 clamp(1.25rem,5vw,2rem);
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    padding:3.5rem 0 2.5rem;
+    text-align:center;
+  }
+  .avatar{
+    width:96px;
+    height:96px;
+    border-radius:50%;
+    margin:0 auto 1.3rem;
+    background:var(--moss);
+    color:var(--ivory);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces',serif;
+    font-size:1.9rem;
+    font-weight:600;
+    border:4px solid var(--card);
+    box-shadow:0 0 0 1px var(--line);
+    overflow:hidden;
+  }
+  .avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  header .script{font-size:1.5rem;display:block;margin-bottom:0.2rem;}
+  header h1{font-size:clamp(2.1rem,6vw,2.9rem);font-weight:600;}
+  header p.tagline{
+    margin-top:0.75rem;
+    color:var(--ink-soft);
+    font-size:1.05rem;
+    max-width:38ch;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:0.4rem 0.3rem;
+    margin-top:1.8rem;
+  }
+  nav a{
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:0.4rem 0.95rem;
+    border-radius:999px;
+    font-size:0.85rem;
+    font-weight:600;
+    transition:all 0.15s ease;
+  }
+  nav a:hover{background:var(--moss);color:var(--ivory);border-color:var(--moss);}
+
+  /* ---------- Sections ---------- */
+  section{padding:2.6rem 0;border-bottom:1px dashed var(--line);}
+  section:last-of-type{border-bottom:none;}
+
+  .sec-title{
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+    margin-bottom:1.1rem;
+  }
+  .sec-title h2{font-size:1.4rem;font-weight:600;}
+  .sec-title .script{font-size:1.3rem;}
+
+  #about p{max-width:56ch;color:var(--ink-soft);font-size:1.03rem;}
+
+  /* ---------- Education ---------- */
+  .edu-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.1rem 1.4rem;
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    max-width:480px;
+  }
+  .edu-year{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.05rem;
+    color:var(--moss);
+    white-space:nowrap;
+  }
+  .edu-inst{color:var(--ink);}
+
+  /* ---------- Skills ---------- */
+  .skill-grid{display:flex;flex-wrap:wrap;gap:0.6rem;}
+  .skill-chip{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:0.55rem 1rem;
+    font-size:0.9rem;
+    font-weight:600;
+  }
+  .note{
+    margin-top:1rem;
+    font-family:'Caveat',cursive;
+    color:var(--mustard);
+    font-size:1.3rem;
+  }
+
+  /* ---------- Projects ---------- */
+  .proj-grid{
+    display:grid;
+    gap:0.85rem;
+  }
+  .proj-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:0.95rem 1.2rem;
+    display:flex;
+    align-items:center;
+    gap:0.9rem;
+  }
+  .proj-dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--mustard);
+    flex-shrink:0;
+  }
+
+  /* ---------- Achievements ---------- */
+  .ach-list{list-style:none;margin:0;padding:0;display:grid;gap:0.7rem;max-width:56ch;}
+  .ach-list li{
+    display:flex;
+    gap:0.65rem;
+    color:var(--ink-soft);
+  }
+  .ach-list li::before{
+    content:"♥";
+    color:var(--moss);
+    font-size:0.9rem;
+    line-height:1.8;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-card{
+    background:var(--moss);
+    color:var(--ivory);
+    border-radius:16px;
+    padding:1.8rem 1.9rem;
+    max-width:480px;
+  }
+  .contact-card p.script{
+    color:var(--mustard);
+    font-size:1.4rem;
+    margin-bottom:0.6rem;
+  }
+  .contact-card a{color:var(--ivory);text-decoration:underline;}
+  .contact-row{
+    display:flex;
+    justify-content:space-between;
+    padding:0.5rem 0;
+    font-size:0.95rem;
+  }
+  .contact-row + .contact-row{border-top:1px solid rgba(250,244,232,0.2);}
+
+  footer{
+    text-align:center;
+    padding:2.5rem 1rem 3rem;
+    color:var(--ink-soft);
+    font-size:0.9rem;
+  }
+  footer .script{font-size:1.2rem;}
+
+  @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="avatar"><img src="joy.jpg" alt="Joy Mungai"></div>
+    <span class="script">hi, I'm</span>
+    <h1>Joy Mungai</h1>
+    <p class="tagline">Computer engineering student at Cooperative University of Kenya — I love learning new things and finishing what I start.</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <div class="sec-title"><span class="script">a bit</span><h2>about me</h2></div>
+    <p>I'm a student who loves learning new things. Right now my goal is simple: keep improving my skills, finish good projects, and grow into a skilled professional — one step at a time.</p>
+  </section>
+
+  <section id="education">
+    <div class="sec-title"><span class="script">where I</span><h2>study</h2></div>
+    <div class="edu-card">
+      <span class="edu-year">2026</span>
+      <span class="edu-inst">Cooperative University of Kenya</span>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-title"><span class="script">what I'm</span><h2>good at</h2></div>
+    <div class="skill-grid">
+      <span class="skill-chip">HTML</span>
+      <span class="skill-chip">Microsoft Word</span>
+      <span class="skill-chip">PowerPoint</span>
+      <span class="skill-chip">Networking</span>
+      <span class="skill-chip">Computer Engineering</span>
+    </div>
+    <p class="note">still adding to this list :)</p>
+  </section>
+
+  <section id="projects">
+    <div class="sec-title"><span class="script">things I've</span><h2>built</h2></div>
+    <div class="proj-grid">
+      <div class="proj-card"><span class="proj-dot"></span>Portfolio website</div>
+      <div class="proj-card"><span class="proj-dot"></span>Adding videos to a webpage</div>
+      <div class="proj-card"><span class="proj-dot"></span>Adding audio to a webpage</div>
+      <div class="proj-card"><span class="proj-dot"></span>Adding images to a webpage</div>
+      <div class="proj-card"><span class="proj-dot"></span>Adding hyperlinks to a webpage</div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="sec-title"><span class="script">proud</span><h2>moments</h2></div>
+    <ul class="ach-list">
+      <li>Completed team projects</li>
+      <li>Created my own personal portfolio</li>
+      <li>Got comfortable with Microsoft Office</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <div class="sec-title"><span class="script">let's</span><h2>talk</h2></div>
+    <div class="contact-card">
+      <p class="script">say hello</p>
+      <div class="contact-row"><span>Email</span><a href="mailto:joynyamburamungai@gmail.com">joynyamburamungai@gmail.com</a></div>
+      <div class="contact-row"><span>Phone</span><span>0795 326 830</span></div>
+    </div>
+  </section>
+
+</div>
+
+<footer><span class="script">thank you for stopping by</span></footer>
+
+</body>
+</html>
